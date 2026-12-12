@@ -4,7 +4,7 @@ pipeline {
         stage('maven clean and validate'){
             steps{
                 // #pom.xml directory path
-                dir("/var/lib/jenkins/workspace/sample-pipeline/my-app") {
+                dir("/var/lib/jenkins/workspace/mvn-prjct5/my-app") {
                 // #script execute
                 // multiple commands script
                 sh '''
@@ -18,7 +18,7 @@ pipeline {
         }
         stage('maven compile and test'){
             steps{
-                dir("/var/lib/jenkins/workspace/sample-pipeline/my-app") {
+                dir("/var/lib/jenkins/workspace/mvn-prjct5/my-app") {
                 sh '''
                 mvn compile
                 mvn test
@@ -28,7 +28,7 @@ pipeline {
         }
         stage('maven package'){
             steps{
-                dir("/var/lib/jenkins/workspace/sample-pipeline/my-app") {
+                dir("/var/lib/jenkins/workspace/mvn-prjct5/my-app") {
                 sh 'mvn package' 
                 }                 
             }
